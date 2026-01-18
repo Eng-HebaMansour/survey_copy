@@ -1,0 +1,118 @@
+{
+  "name": "multilingual_focus_areas",
+  "strict": true,
+  "schema": {
+    "type": "object",
+    "properties": {
+      "description": {
+        "type": "object",
+        "description": "Contains Arabic and English descriptions",
+        "properties": {
+          "ar": {
+            "type": "string",
+            "description": "Arabic description"
+          },
+          "en": {
+            "type": "string",
+            "description": "English description"
+          }
+        },
+        "required": [
+          "ar",
+          "en"
+        ],
+        "additionalProperties": false
+      },
+      "title": {
+        "type": "object",
+        "description": "Contains Arabic and English titles",
+        "properties": {
+          "ar": {
+            "type": "string",
+            "description": "Arabic title"
+          },
+          "en": {
+            "type": "string",
+            "description": "English title"
+          }
+        },
+        "required": [
+          "ar",
+          "en"
+        ],
+        "additionalProperties": false
+      },
+      "data": {
+        "type": "array",
+        "description": "A list of focus area objects",
+        "items": {
+          "$ref": "#/$defs/focus_area"
+        }
+      },
+      "violation": {
+        "type": "null",
+        "description": "Contain Violation message"
+      }
+    },
+    "required": [
+      "description",
+      "title",
+      "data",
+      "violation"
+    ],
+    "additionalProperties": false,
+    "$defs": {
+      "focus_area": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "object",
+            "description": "Multilingual name for the focus area",
+            "properties": {
+              "ar": {
+                "type": "string",
+                "description": "Arabic focus area name"
+              },
+              "en": {
+                "type": "string",
+                "description": "English focus area name"
+              }
+            },
+            "required": [
+              "ar",
+              "en"
+            ],
+            "additionalProperties": false
+          },
+          "items": {
+            "type": "array",
+            "description": "List of multilingual item objects",
+            "items": {
+              "type": "object",
+              "properties": {
+                "ar": {
+                  "type": "string",
+                  "description": "Arabic item value"
+                },
+                "en": {
+                  "type": "string",
+                  "description": "English item value"
+                }
+              },
+              "required": [
+                "ar",
+                "en"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "name",
+          "items"
+        ],
+        "additionalProperties": false
+      }
+    }
+  }
+}
