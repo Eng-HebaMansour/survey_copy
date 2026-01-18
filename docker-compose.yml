@@ -1,0 +1,12 @@
+services:
+  genai-surveygenerator:
+    image: ky-genai-surveygenerator
+    build:
+      context: ../../.config/JetBrains/IntelliJIdea2025.1/scratches
+    ports:
+      - 8075:8000
+    networks:
+      - default
+    env_file:
+      - .env
+    restart: always
