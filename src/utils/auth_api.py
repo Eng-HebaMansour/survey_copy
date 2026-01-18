@@ -12,7 +12,7 @@ def is_ip_whitelisted(base_url: str, ip_address: str) -> bool:
     """
     Call the /ip-access endpoint for a given IP address and return isAllowed
     """
-    if os.getenv("APP_ENV") == "qa":
+    if os.getenv("APP_ENV") != "prod":
         return True
 
     endpoint = "api/IKayanAdminPanel/kayanai-ping"
